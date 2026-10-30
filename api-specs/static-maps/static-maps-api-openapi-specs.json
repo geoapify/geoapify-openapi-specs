@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify Static Maps API",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "description": "OpenAPI specification for rendering static map images.",
     "contact": {
       "name": "Geoapify",
@@ -179,7 +179,7 @@
             "name": "marker",
             "in": "query",
             "required": false,
-            "description": "Marker definitions. Each marker starts with `lonlat:<longitude>,<latitude>` and can include semicolon-separated options: `color`, `type` (`material`, `awesome`, `circle`, or `plain`), `size` (`small` through `xx-large`, or 1–999), `icon`, `iconsize`, `icontype` (`material`, `awesome`, or `lucide`), `text`, `textsize`, `contentsize`, `whitecircle` (`yes` or `no`), `shadow` (`auto` or `no`), `shadowcolor`, `strokecolor`, and `contentcolor`. Separate multiple markers with `|` or repeat the parameter.",
+            "description": "Marker definitions. Each marker starts with `lonlat:<longitude>,<latitude>` and can include semicolon-separated options: `color`, `type` (material, awesome, circle, plain, tabler, phosphor, lucide, material-symbols, or material-symbols-rounded), `size` (`small` through `xx-large`, or 1–999), `icon`, `iconsize`, `icontype` (material, awesome, lucide, tabler, phosphor, mdi, material-symbols, or material-symbols-rounded), `text`, `textsize`, `contentsize`, `whitecircle` (`yes` or `no`), `shadow` (`auto` or `no`), `shadowtype` (ellipse, ellipse-dark, ellipse-soft, floating, drop, or glow), `strokewidth` (0–10 and at most marker size / 6), `shadowcolor`, `strokecolor`, and `contentcolor`. Separate multiple markers with `|` or repeat the parameter.",
             "style": "pipeDelimited",
             "explode": false,
             "schema": {
@@ -1179,7 +1179,12 @@
               "material",
               "awesome",
               "circle",
-              "plain"
+              "plain",
+              "tabler",
+              "phosphor",
+              "lucide",
+              "material-symbols",
+              "material-symbols-rounded"
             ],
             "default": "material",
             "description": "Marker design. This is separate from `icontype`, which selects the icon library."
@@ -1225,10 +1230,14 @@
             "enum": [
               "material",
               "awesome",
-              "lucide"
+              "lucide",
+              "tabler",
+              "phosphor",
+              "mdi",
+              "material-symbols",
+              "material-symbols-rounded"
             ],
-            "default": "awesome",
-            "description": "Icon library used to resolve the `icon` name."
+            "description": "Icon library used to resolve the `icon` name. Defaults to `awesome` for material, awesome, circle, and plain markers, and to the library of the same name for tabler, phosphor, lucide, material-symbols, and material-symbols-rounded markers."
           },
           "icon": {
             "type": "string",
@@ -1275,6 +1284,24 @@
             "minLength": 3,
             "maxLength": 10,
             "description": "Marker shadow color."
+          },
+          "shadowtype": {
+            "type": "string",
+            "enum": [
+              "ellipse",
+              "ellipse-dark",
+              "ellipse-soft",
+              "floating",
+              "drop",
+              "glow"
+            ],
+            "description": "Marker shadow style. Ignored when shadow=no or type=plain."
+          },
+          "strokewidth": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "description": "Outline width in CSS pixels. Must also be at most marker size / 6."
           },
           "contentcolor": {
             "type": "string",

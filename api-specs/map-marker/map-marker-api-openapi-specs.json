@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify Map Marker API",
-    "version": "2.1.1",
-    "description": "Generate customizable PNG map marker images with a background shape, icon or text content, colors, and resolution scaling.",
+    "version": "2.2.0",
+    "description": "Generate customizable PNG map marker images with a background shape, icon or text content, colors, and resolution scaling, and read their layout from response headers.",
     "contact": {
       "name": "Geoapify",
       "url": "https://geoapify.com",
@@ -34,20 +34,25 @@
         ],
         "operationId": "getMapMarker",
         "summary": "Generate a PNG map marker",
-        "description": "Generates a customizable PNG marker.\n\n- Background: `type`\n- Content: `icon` + `iconType`, or `text`\n- Sizing: `contentSize` and `size`\n\n**Example:** `type=material`, `iconType=material`, `icon=favorite`, `contentSize=20`, `color=#ff5050`, `noWhiteCircle=true`, `noShadow=true`\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/)\n\n**Docs:** [Marker Icon API documentation](https://apidocs.geoapify.com/docs/icon/)\n\n> Follow the selected icon library's license and attribution requirements.",
+        "description": "Generates a customizable PNG marker. The response headers describe the marker layout and its Static Maps equivalent; send a `HEAD` request with the same parameters to get only the headers.\n\n- Background: `type`\n- Content: `icon` + `iconType`, or `text`\n- Sizing: `contentSize` and `size`\n- Style: colors, `shadowType`, `strokeWidth`\n\n**Example:** `type=material`, `iconType=material`, `icon=favorite`, `contentSize=20`, `color=#ff5050`, `noWhiteCircle=true`, `noShadow=true`\n\n**Placing the marker:** the `Icon-*` headers give the displayed size (`width`, `height`) and anchor (`anchorX`, `anchorY`) in CSS pixels for any `scaleFactor`. Display the PNG at that size, then:\n\n- Leaflet: `L.icon({ iconUrl, iconSize: [width, height], iconAnchor: [anchorX, anchorY] })`\n- MapLibre GL / Mapbox GL: `new Marker({ element, anchor: 'top-left', offset: [-anchorX, -anchorY] })` with the element sized to width × height\n- Google Maps: `{ url, scaledSize: new google.maps.Size(width, height), anchor: new google.maps.Point(anchorX, anchorY) }`\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/) · [Tabler Icons](https://tabler.io/icons) · [Phosphor Icons](https://phosphoricons.com/) · [Material Design Icons](https://pictogrammers.com/library/mdi/) · [Material Symbols](https://fonts.google.com/icons?icon.set=Material+Symbols)\n\n**Docs:** [Marker Icon API documentation](https://apidocs.geoapify.com/docs/icon/)\n\n> Follow the selected icon library's license and attribution requirements.",
         "parameters": [
           {
             "name": "type",
             "in": "query",
             "required": false,
-            "description": "Marker background shape. `material` uses a Material-style pin, `awesome` uses a Font Awesome-style pin, `circle` uses a circular background, and `plain` renders only the icon or text without a background shape.",
+            "description": "Marker background shape. `material` uses a Material-style pin, `awesome` uses a Font Awesome-style pin, `circle` uses a circular background, and `plain` renders only the icon or text without a background shape. `tabler`, `phosphor`, `lucide`, `material-symbols`, and `material-symbols-rounded` use the map-pin shape of the corresponding icon library.",
             "schema": {
               "type": "string",
               "enum": [
                 "material",
                 "awesome",
                 "circle",
-                "plain"
+                "plain",
+                "tabler",
+                "phosphor",
+                "lucide",
+                "material-symbols",
+                "material-symbols-rounded"
               ],
               "default": "material"
             },
@@ -57,13 +62,18 @@
             "name": "iconType",
             "in": "query",
             "required": false,
-            "description": "Icon library used to resolve the `icon` name. When omitted, the default depends on the marker `type`: `material` for material and circle markers, and `awesome` for awesome markers.\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/)",
+            "description": "Icon library used to resolve the `icon` name. When omitted, the default depends on the marker `type`: `material` for material, circle, and plain markers, `awesome` for awesome markers, and the library of the same name for tabler, phosphor, lucide, material-symbols, and material-symbols-rounded markers. `mdi` is Material Design Icons; `material-symbols` and `material-symbols-rounded` are the Outlined and Rounded styles of Material Symbols.\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/) · [Tabler Icons](https://tabler.io/icons) · [Phosphor Icons](https://phosphoricons.com/) · [Material Design Icons](https://pictogrammers.com/library/mdi/) · [Material Symbols](https://fonts.google.com/icons?icon.set=Material+Symbols)",
             "schema": {
               "type": "string",
               "enum": [
                 "material",
                 "awesome",
-                "lucide"
+                "lucide",
+                "tabler",
+                "phosphor",
+                "mdi",
+                "material-symbols",
+                "material-symbols-rounded"
               ]
             },
             "example": "material"
@@ -72,7 +82,7 @@
             "name": "icon",
             "in": "query",
             "required": false,
-            "description": "Icon name from the library selected by `iconType`. When `text` is also provided, text is rendered instead of the icon.\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/)",
+            "description": "Icon name from the library selected by `iconType`. When `text` is also provided, text is rendered instead of the icon.\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/) · [Tabler Icons](https://tabler.io/icons) · [Phosphor Icons](https://phosphoricons.com/) · [Material Design Icons](https://pictogrammers.com/library/mdi/) · [Material Symbols](https://fonts.google.com/icons?icon.set=Material+Symbols)",
             "schema": {
               "type": "string",
               "pattern": "^[\\w-]{1,100}$",
@@ -106,7 +116,7 @@
             "name": "contentSize",
             "in": "query",
             "required": false,
-            "description": "Height of the icon or text content in CSS pixels. When omitted, the API chooses a size proportional to the marker size.",
+            "description": "Height of the icon or text content in CSS pixels. When omitted, a fixed default content size is used that does not grow with the marker size; set contentSize together with size for larger markers.",
             "schema": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -126,6 +136,37 @@
             "example": 2
           },
           {
+            "name": "shadowType",
+            "in": "query",
+            "required": false,
+            "description": "Marker shadow style. `ellipse` is the default ground shadow; `ellipse-dark` and `ellipse-soft` are darker and softer variants; `floating` is a detached ground shadow that makes the marker look lifted; `drop` is a blurred drop shadow under the whole shape; `glow` is a blurred halo around the shape. Ignored when `noShadow=true` or `type=plain`. `circle` markers have no shadow by default; set `shadowType` to add one.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ellipse",
+                "ellipse-dark",
+                "ellipse-soft",
+                "floating",
+                "drop",
+                "glow"
+              ],
+              "default": "ellipse"
+            },
+            "example": "drop"
+          },
+          {
+            "name": "strokeWidth",
+            "in": "query",
+            "required": false,
+            "description": "Width of the opaque marker outline in CSS pixels, drawn with `strokeColor`. The outline is drawn outside the shape and the marker shrinks so that the image keeps its `size`. Must be at most `size / 6`. When omitted, the default thin semi-transparent outline is used. Ignored when `type=plain`.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "example": 2
+          },
+          {
             "name": "color",
             "in": "query",
             "required": false,
@@ -139,7 +180,7 @@
             "name": "strokeColor",
             "in": "query",
             "required": false,
-            "description": "Marker background-shape outline color. Ignored when `type=plain`.",
+            "description": "Marker background-shape outline color. Ignored when `type=plain`. Use `strokeWidth` to set the outline width.",
             "schema": {
               "$ref": "#/components/schemas/ColorValue"
             },
@@ -194,13 +235,366 @@
         ],
         "responses": {
           "200": {
-            "description": "Binary PNG marker image ready for use in HTML, CSS, or a client-side map library.",
+            "description": "PNG marker image. The `Icon-*` headers describe its layout.",
+            "headers": {
+              "Icon-Width": {
+                "description": "Displayed marker width in CSS pixels, including shadow: the PNG width divided by `scaleFactor`. Can be fractional.",
+                "schema": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "example": 30
+              },
+              "Icon-Height": {
+                "description": "Displayed marker height in CSS pixels, including shadow: the PNG height divided by `scaleFactor`. Can be fractional.",
+                "schema": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "example": 45.5
+              },
+              "Icon-Anchor-X": {
+                "description": "Horizontal position of the point that touches the map location, from the left edge of the displayed marker, in CSS pixels.",
+                "schema": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "example": 15
+              },
+              "Icon-Anchor-Y": {
+                "description": "Vertical position of the point that touches the map location, from the top edge of the displayed marker, in CSS pixels.",
+                "schema": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "example": 40.5
+              },
+              "Icon-Marker-Style": {
+                "description": "Coordinate-free Static Maps marker options with non-ASCII characters percent-encoded. Prefix with `lonlat:<longitude>,<latitude>;` to use in a Static Maps `marker` parameter. Omitted when the marker has a color, text, or size that Static Maps cannot represent exactly.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "type:material;size:42;icontype:material;icon:home"
+              }
+            },
             "content": {
               "image/png": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
                 }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid marker parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayError"
+                },
+                "example": {
+                  "statusCode": 400,
+                  "error": "Bad Request",
+                  "message": "size should be a positive number"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Geoapify API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayError"
+                },
+                "example": {
+                  "statusCode": 401,
+                  "error": "Unauthorized",
+                  "message": "Invalid apiKey"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit or quota exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayError"
+                },
+                "example": {
+                  "statusCode": 429,
+                  "error": "Too Many Requests",
+                  "message": "Quota exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal gateway error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayError"
+                },
+                "example": {
+                  "statusCode": 500,
+                  "error": "Internal Server Error",
+                  "message": "Request failed, please try again later"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "tags": [
+          "Map Marker"
+        ],
+        "operationId": "getMapMarkerLayout",
+        "summary": "Get map marker layout headers",
+        "description": "Returns the same `Icon-*` headers as `GET /icon` without the PNG body. Use it to size and anchor a marker before displaying it.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Marker background shape. `material` uses a Material-style pin, `awesome` uses a Font Awesome-style pin, `circle` uses a circular background, and `plain` renders only the icon or text without a background shape. `tabler`, `phosphor`, `lucide`, `material-symbols`, and `material-symbols-rounded` use the map-pin shape of the corresponding icon library.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "material",
+                "awesome",
+                "circle",
+                "plain",
+                "tabler",
+                "phosphor",
+                "lucide",
+                "material-symbols",
+                "material-symbols-rounded"
+              ],
+              "default": "material"
+            },
+            "example": "material"
+          },
+          {
+            "name": "iconType",
+            "in": "query",
+            "required": false,
+            "description": "Icon library used to resolve the `icon` name. When omitted, the default depends on the marker `type`: `material` for material, circle, and plain markers, `awesome` for awesome markers, and the library of the same name for tabler, phosphor, lucide, material-symbols, and material-symbols-rounded markers. `mdi` is Material Design Icons; `material-symbols` and `material-symbols-rounded` are the Outlined and Rounded styles of Material Symbols.\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/) · [Tabler Icons](https://tabler.io/icons) · [Phosphor Icons](https://phosphoricons.com/) · [Material Design Icons](https://pictogrammers.com/library/mdi/) · [Material Symbols](https://fonts.google.com/icons?icon.set=Material+Symbols)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "material",
+                "awesome",
+                "lucide",
+                "tabler",
+                "phosphor",
+                "mdi",
+                "material-symbols",
+                "material-symbols-rounded"
+              ]
+            },
+            "example": "material"
+          },
+          {
+            "name": "icon",
+            "in": "query",
+            "required": false,
+            "description": "Icon name from the library selected by `iconType`. When `text` is also provided, text is rendered instead of the icon.\n\n**Icons:** [Material Icons](https://fonts.google.com/icons) · [Font Awesome 6 Free](https://fontawesome.com/v6/search?m=free&o=r) · [Lucide](https://lucide.dev/icons/) · [Tabler Icons](https://tabler.io/icons) · [Phosphor Icons](https://phosphoricons.com/) · [Material Design Icons](https://pictogrammers.com/library/mdi/) · [Material Symbols](https://fonts.google.com/icons?icon.set=Material+Symbols)",
+            "schema": {
+              "type": "string",
+              "pattern": "^[\\w-]{1,100}$",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "example": "favorite"
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "description": "Text rendered inside the marker instead of an icon. When both `text` and `icon` are provided, `text` takes precedence.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "description": "Intended marker image height in CSS pixels. Use `scaleFactor` to increase output resolution without changing the intended display size.",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "example": 48
+          },
+          {
+            "name": "contentSize",
+            "in": "query",
+            "required": false,
+            "description": "Height of the icon or text content in CSS pixels. When omitted, a fixed default content size is used that does not grow with the marker size; set contentSize together with size for larger markers.",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "example": 20
+          },
+          {
+            "name": "scaleFactor",
+            "in": "query",
+            "required": false,
+            "description": "Output pixel-density multiplier from 0.5 to 10. For example, use `2` for a double-resolution image and display it at its logical `size` for sharper rendering.",
+            "schema": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 10
+            },
+            "example": 2
+          },
+          {
+            "name": "shadowType",
+            "in": "query",
+            "required": false,
+            "description": "Marker shadow style. `ellipse` is the default ground shadow; `ellipse-dark` and `ellipse-soft` are darker and softer variants; `floating` is a detached ground shadow that makes the marker look lifted; `drop` is a blurred drop shadow under the whole shape; `glow` is a blurred halo around the shape. Ignored when `noShadow=true` or `type=plain`. `circle` markers have no shadow by default; set `shadowType` to add one.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ellipse",
+                "ellipse-dark",
+                "ellipse-soft",
+                "floating",
+                "drop",
+                "glow"
+              ],
+              "default": "ellipse"
+            },
+            "example": "drop"
+          },
+          {
+            "name": "strokeWidth",
+            "in": "query",
+            "required": false,
+            "description": "Width of the opaque marker outline in CSS pixels, drawn with `strokeColor`. The outline is drawn outside the shape and the marker shrinks so that the image keeps its `size`. Must be at most `size / 6`. When omitted, the default thin semi-transparent outline is used. Ignored when `type=plain`.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "example": 2
+          },
+          {
+            "name": "color",
+            "in": "query",
+            "required": false,
+            "description": "Marker background color. Ignored when `type=plain`.",
+            "schema": {
+              "$ref": "#/components/schemas/ColorValue"
+            },
+            "example": "#ff5050"
+          },
+          {
+            "name": "strokeColor",
+            "in": "query",
+            "required": false,
+            "description": "Marker background-shape outline color. Ignored when `type=plain`. Use `strokeWidth` to set the outline width.",
+            "schema": {
+              "$ref": "#/components/schemas/ColorValue"
+            },
+            "example": "#ffffff"
+          },
+          {
+            "name": "shadowColor",
+            "in": "query",
+            "required": false,
+            "description": "Marker shadow color. Ignored when `noShadow=true`.",
+            "schema": {
+              "$ref": "#/components/schemas/ColorValue"
+            },
+            "example": "#000000"
+          },
+          {
+            "name": "contentColor",
+            "in": "query",
+            "required": false,
+            "description": "Color of the icon or text rendered inside the marker.",
+            "schema": {
+              "$ref": "#/components/schemas/ColorValue"
+            },
+            "example": "#ffffff"
+          },
+          {
+            "name": "noWhiteCircle",
+            "in": "query",
+            "required": false,
+            "description": "Set to `true` to remove the white circle behind marker content.",
+            "schema": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "example": true
+          },
+          {
+            "name": "noShadow",
+            "in": "query",
+            "required": false,
+            "description": "Set to `true` to remove the marker shadow.",
+            "schema": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Marker layout headers without the image body.",
+            "headers": {
+              "Icon-Width": {
+                "description": "Displayed marker width in CSS pixels, including shadow: the PNG width divided by `scaleFactor`. Can be fractional.",
+                "schema": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "example": 30
+              },
+              "Icon-Height": {
+                "description": "Displayed marker height in CSS pixels, including shadow: the PNG height divided by `scaleFactor`. Can be fractional.",
+                "schema": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "example": 45.5
+              },
+              "Icon-Anchor-X": {
+                "description": "Horizontal position of the point that touches the map location, from the left edge of the displayed marker, in CSS pixels.",
+                "schema": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "example": 15
+              },
+              "Icon-Anchor-Y": {
+                "description": "Vertical position of the point that touches the map location, from the top edge of the displayed marker, in CSS pixels.",
+                "schema": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "example": 40.5
+              },
+              "Icon-Marker-Style": {
+                "description": "Coordinate-free Static Maps marker options with non-ASCII characters percent-encoded. Prefix with `lonlat:<longitude>,<latitude>;` to use in a Static Maps `marker` parameter. Omitted when the marker has a color, text, or size that Static Maps cannot represent exactly.",
+                "schema": {
+                  "type": "string"
+                },
+                "example": "type:material;size:42;icontype:material;icon:home"
               }
             }
           },

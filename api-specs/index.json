@@ -98,12 +98,12 @@
     {
       "id": "icon/icon",
       "title": "Geoapify Map Marker API",
-      "description": "Marker Icon API to create beautiful icons for your maps with Material Design and Font Awesome. Choose a size, style, colors, add text or icon as content.",
+      "description": "Marker Icon API to create beautiful icons for your maps with Material Design, Font Awesome and Lucide icons. Choose a size, style, colors, add text or icon as content.",
       "category": "Marker Icon API",
       "documentationUrl": "https://apidocs.geoapify.com/docs/icon/",
       "openApiSpecUrl": "https://apidocs.geoapify.com/assets/openapi/specs/map-marker/map-marker-api-openapi-specs.json",
       "openApiVersion": "3.1.0",
-      "apiVersion": "2.1.1"
+      "apiVersion": "2.2.0"
     },
     {
       "id": "ip-geolocation/ip-geolocation",
@@ -153,7 +153,7 @@
       "documentationUrl": "https://apidocs.geoapify.com/docs/maps/static/",
       "openApiSpecUrl": "https://apidocs.geoapify.com/assets/openapi/specs/static-maps/static-maps-api-openapi-specs.json",
       "openApiVersion": "3.1.0",
-      "apiVersion": "1.1.1"
+      "apiVersion": "1.2.0"
     },
     {
       "id": "mcp/calculate-route",
@@ -363,7 +363,7 @@
       "documentationUrl": "https://apidocs.geoapify.com/docs/timezone/",
       "openApiSpecUrl": "https://apidocs.geoapify.com/assets/openapi/specs/timezone/timezone-api-openapi-specs.json",
       "openApiVersion": "3.1.0",
-      "apiVersion": "1.0.1"
+      "apiVersion": "1.0.2"
     }
   ]
 }

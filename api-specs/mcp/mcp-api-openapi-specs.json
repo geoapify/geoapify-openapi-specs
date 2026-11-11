@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify MCP API",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Compact catalog for the Geoapify Model Context Protocol JSON-RPC endpoint. Use the linked focused specifications for complete tool output contracts and additional examples.",
     "contact": {
       "name": "Geoapify",
@@ -88,6 +88,15 @@
                   },
                   {
                     "$ref": "#/components/schemas/CalculateRouteMatrixToolCallRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CalculateIsolineToolCallRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SearchReachablePlacesToolCallRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FilterReachablePlacesToolCallRequest"
                   },
                   {
                     "$ref": "#/components/schemas/CombineGeometriesToolCallRequest"
@@ -287,6 +296,80 @@
                           }
                         ],
                         "mode": "drive"
+                      }
+                    }
+                  }
+                },
+                "calculateIsolineTime": {
+                  "summary": "Calculate a 15-minute driving area",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "calculate_isoline",
+                      "arguments": {
+                        "origin": {
+                          "lat": 36.9743711,
+                          "lon": -76.4166222
+                        },
+                        "type": "time",
+                        "ranges": [
+                          900
+                        ],
+                        "mode": "drive"
+                      }
+                    }
+                  }
+                },
+                "searchReachablePlacesTime": {
+                  "summary": "Find pharmacies within a 15-minute drive",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "search_reachable_places",
+                      "arguments": {
+                        "origin": {
+                          "lat": 36.9743711,
+                          "lon": -76.4166222
+                        },
+                        "type": "time",
+                        "range": 900,
+                        "category": "healthcare.pharmacy",
+                        "mode": "drive",
+                        "limit": 20
+                      }
+                    }
+                  }
+                },
+                "filterReachablePlacesTime": {
+                  "summary": "Filter supplied coordinates by a 15-minute drive",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "filter_reachable_places",
+                      "arguments": {
+                        "origin": {
+                          "lat": 36.9743711,
+                          "lon": -76.4166222
+                        },
+                        "type": "time",
+                        "range": 900,
+                        "mode": "drive",
+                        "places": [
+                          {
+                            "lat": 36.98,
+                            "lon": -76.42
+                          },
+                          {
+                            "lat": 37.12,
+                            "lon": -76.65
+                          }
+                        ]
                       }
                     }
                   }
@@ -969,6 +1052,181 @@
                           "units": "metric",
                           "distance_units": "meters",
                           "time_units": "seconds"
+                        },
+                        "isError": false
+                      }
+                    }
+                  },
+                  "calculateIsolineSuccess": {
+                    "summary": "Reachable areas",
+                    "description": "Illustrative response with simplified polygon coordinates for a 15-minute drive.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"type\":\"FeatureCollection\",\"properties\":{\"id\":\"768fc88900268ab0ec5aa67fbfa09cc2\"},\"features\":[{\"type\":\"Feature\",\"properties\":{\"lat\":36.9743711,\"lon\":-76.4166222,\"mode\":\"drive\",\"type\":\"time\",\"range\":900,\"id\":\"768fc88900268ab0ec5aa67fbfa09cc2\"},\"geometry\":{\"type\":\"MultiPolygon\",\"coordinates\":[[[[-76.44,36.97],[-76.42,36.95],[-76.39,36.97],[-76.41,36.99],[-76.44,36.97]]],[[[-76.38,36.975],[-76.37,36.97],[-76.365,36.98],[-76.375,36.985],[-76.38,36.975]]]]}}]}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "type": "FeatureCollection",
+                          "properties": {
+                            "id": "768fc88900268ab0ec5aa67fbfa09cc2"
+                          },
+                          "features": [
+                            {
+                              "type": "Feature",
+                              "properties": {
+                                "lat": 36.9743711,
+                                "lon": -76.4166222,
+                                "mode": "drive",
+                                "type": "time",
+                                "range": 900,
+                                "id": "768fc88900268ab0ec5aa67fbfa09cc2"
+                              },
+                              "geometry": {
+                                "type": "MultiPolygon",
+                                "coordinates": [
+                                  [
+                                    [
+                                      [
+                                        -76.44,
+                                        36.97
+                                      ],
+                                      [
+                                        -76.42,
+                                        36.95
+                                      ],
+                                      [
+                                        -76.39,
+                                        36.97
+                                      ],
+                                      [
+                                        -76.41,
+                                        36.99
+                                      ],
+                                      [
+                                        -76.44,
+                                        36.97
+                                      ]
+                                    ]
+                                  ],
+                                  [
+                                    [
+                                      [
+                                        -76.38,
+                                        36.975
+                                      ],
+                                      [
+                                        -76.37,
+                                        36.97
+                                      ],
+                                      [
+                                        -76.365,
+                                        36.98
+                                      ],
+                                      [
+                                        -76.375,
+                                        36.985
+                                      ],
+                                      [
+                                        -76.38,
+                                        36.975
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              }
+                            }
+                          ]
+                        },
+                        "isError": false
+                      }
+                    }
+                  },
+                  "searchReachablePlacesSuccess": {
+                    "summary": "Places in a reachable area",
+                    "description": "Illustrative response for a category search within a 15-minute drive.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"reachability\":{\"origin\":{\"lat\":36.9743711,\"lon\":-76.4166222},\"type\":\"time\",\"range\":900,\"range_units\":\"seconds\",\"mode\":\"drive\",\"units\":\"metric\",\"route_type\":\"balanced\",\"traffic\":\"free_flow\"},\"category\":\"healthcare.pharmacy\",\"count\":1,\"results\":[{\"name\":\"Example Pharmacy\",\"lat\":36.98,\"lon\":-76.42,\"categories\":[\"healthcare.pharmacy\"]}]}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "reachability": {
+                            "origin": {
+                              "lat": 36.9743711,
+                              "lon": -76.4166222
+                            },
+                            "type": "time",
+                            "range": 900,
+                            "range_units": "seconds",
+                            "mode": "drive",
+                            "units": "metric",
+                            "route_type": "balanced",
+                            "traffic": "free_flow"
+                          },
+                          "category": "healthcare.pharmacy",
+                          "count": 1,
+                          "results": [
+                            {
+                              "name": "Example Pharmacy",
+                              "lat": 36.98,
+                              "lon": -76.42,
+                              "categories": [
+                                "healthcare.pharmacy"
+                              ]
+                            }
+                          ]
+                        },
+                        "isError": false
+                      }
+                    }
+                  },
+                  "filterReachablePlacesSuccess": {
+                    "summary": "Reachable subset of supplied places",
+                    "description": "Illustrative response identifying matching coordinates by their original indexes.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"reachability\":{\"origin\":{\"lat\":36.9743711,\"lon\":-76.4166222},\"type\":\"time\",\"range\":900,\"range_units\":\"seconds\",\"mode\":\"drive\",\"units\":\"metric\",\"route_type\":\"balanced\",\"traffic\":\"free_flow\"},\"total_count\":2,\"count\":1,\"excluded_count\":1,\"results\":[{\"index\":0,\"lat\":36.98,\"lon\":-76.42}]}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "reachability": {
+                            "origin": {
+                              "lat": 36.9743711,
+                              "lon": -76.4166222
+                            },
+                            "type": "time",
+                            "range": 900,
+                            "range_units": "seconds",
+                            "mode": "drive",
+                            "units": "metric",
+                            "route_type": "balanced",
+                            "traffic": "free_flow"
+                          },
+                          "total_count": 2,
+                          "count": 1,
+                          "excluded_count": 1,
+                          "results": [
+                            {
+                              "index": 0,
+                              "lat": 36.98,
+                              "lon": -76.42
+                            }
+                          ]
                         },
                         "isError": false
                       }
@@ -2558,6 +2816,634 @@
         "x-geoapify-mcp-category": "Routing",
         "x-geoapify-mcp-input-schema": "#/components/schemas/CalculateRouteMatrixInput",
         "x-geoapify-mcp-output-schema": "#/components/schemas/CalculateRouteMatrixOutput"
+      },
+      "CalculateIsolineInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "type",
+          "ranges"
+        ],
+        "properties": {
+          "origin": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lat",
+              "lon"
+            ],
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "description": "Origin from which travel reachability is calculated."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "time",
+              "distance"
+            ],
+            "description": "Time in seconds, or distance in meters (metric) or miles (imperial)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "drive",
+              "light_truck",
+              "medium_truck",
+              "truck",
+              "heavy_truck",
+              "truck_dangerous_goods",
+              "long_truck",
+              "bus",
+              "scooter",
+              "motorcycle",
+              "bicycle",
+              "mountain_bike",
+              "road_bike",
+              "walk",
+              "hike",
+              "transit",
+              "approximated_transit"
+            ],
+            "default": "drive",
+            "description": "Travel or vehicle mode."
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ],
+            "default": "metric"
+          },
+          "route_type": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "short",
+              "less_maneuvers"
+            ],
+            "default": "balanced"
+          },
+          "traffic": {
+            "type": "string",
+            "enum": [
+              "free_flow",
+              "approximated"
+            ],
+            "default": "free_flow"
+          },
+          "avoid": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "tolls",
+                "ferries",
+                "highways"
+              ]
+            }
+          },
+          "max_speed": {
+            "type": "number",
+            "minimum": 6.5,
+            "maximum": 252,
+            "description": "Maximum speed: 10–252 km/h for metric, or 6.5–155 mph for imperial."
+          },
+          "ranges": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Travel limit in seconds for time, meters for metric distance, or miles for imperial distance. Gateway account limits apply."
+            },
+            "description": "One to ten travel limits. Duplicate ranges are removed and results are sorted by increasing range."
+          }
+        }
+      },
+      "CalculateIsolineToolCallParams": {
+        "type": "object",
+        "description": "MCP tools/call params for calculate_isoline.",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "properties": {
+          "name": {
+            "description": "Registered MCP tool name.",
+            "const": "calculate_isoline"
+          },
+          "arguments": {
+            "description": "Arguments validated by the calculate_isoline input schema.",
+            "$ref": "#/components/schemas/CalculateIsolineInput"
+          }
+        }
+      },
+      "CalculateIsolineToolCallRequest": {
+        "type": "object",
+        "description": "JSON-RPC tools/call request for the calculate_isoline MCP tool.",
+        "additionalProperties": false,
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "description": "JSON-RPC protocol version.",
+            "const": "2.0"
+          },
+          "id": {
+            "description": "Client-supplied JSON-RPC request id echoed in the response.",
+            "$ref": "#/components/schemas/JsonRpcId"
+          },
+          "method": {
+            "description": "MCP method used to call a tool.",
+            "const": "tools/call"
+          },
+          "params": {
+            "description": "Tool call parameters for calculate_isoline.",
+            "$ref": "#/components/schemas/CalculateIsolineToolCallParams"
+          }
+        },
+        "examples": [
+          {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "calculate_isoline",
+              "arguments": {
+                "origin": {
+                  "lat": 36.9743711,
+                  "lon": -76.4166222
+                },
+                "type": "time",
+                "ranges": [
+                  900
+                ],
+                "mode": "drive"
+              }
+            }
+          }
+        ],
+        "x-geoapify-mcp-tool": "calculate_isoline",
+        "x-geoapify-mcp-category": "Routing",
+        "x-geoapify-mcp-input-schema": "#/components/schemas/CalculateIsolineInput",
+        "x-geoapify-mcp-output-schema": "#/components/schemas/CalculateIsolineOutput"
+      },
+      "SearchReachablePlacesInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "type",
+          "range",
+          "category"
+        ],
+        "properties": {
+          "origin": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lat",
+              "lon"
+            ],
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "description": "Origin from which travel reachability is calculated."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "time",
+              "distance"
+            ],
+            "description": "Time in seconds, or distance in meters (metric) or miles (imperial)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "drive",
+              "light_truck",
+              "medium_truck",
+              "truck",
+              "heavy_truck",
+              "truck_dangerous_goods",
+              "long_truck",
+              "bus",
+              "scooter",
+              "motorcycle",
+              "bicycle",
+              "mountain_bike",
+              "road_bike",
+              "walk",
+              "hike",
+              "transit",
+              "approximated_transit"
+            ],
+            "default": "drive",
+            "description": "Travel or vehicle mode."
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ],
+            "default": "metric"
+          },
+          "route_type": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "short",
+              "less_maneuvers"
+            ],
+            "default": "balanced"
+          },
+          "traffic": {
+            "type": "string",
+            "enum": [
+              "free_flow",
+              "approximated"
+            ],
+            "default": "free_flow"
+          },
+          "avoid": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "tolls",
+                "ferries",
+                "highways"
+              ]
+            }
+          },
+          "max_speed": {
+            "type": "number",
+            "minimum": 6.5,
+            "maximum": 252,
+            "description": "Maximum speed: 10–252 km/h for metric, or 6.5–155 mph for imperial."
+          },
+          "range": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Travel limit in seconds for time, meters for metric distance, or miles for imperial distance. Gateway account limits apply."
+          },
+          "category": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+            "description": "One supported place category. Call list_place_categories first to get the supported category values."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20,
+            "description": "Maximum number of places to return."
+          },
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "description": "Result language as a supported two-letter language code."
+          },
+          "include_geometry": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include the calculated isoline GeoJSON FeatureCollection."
+          }
+        }
+      },
+      "SearchReachablePlacesToolCallParams": {
+        "type": "object",
+        "description": "MCP tools/call params for search_reachable_places.",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "properties": {
+          "name": {
+            "description": "Registered MCP tool name.",
+            "const": "search_reachable_places"
+          },
+          "arguments": {
+            "description": "Arguments validated by the search_reachable_places input schema.",
+            "$ref": "#/components/schemas/SearchReachablePlacesInput"
+          }
+        }
+      },
+      "SearchReachablePlacesToolCallRequest": {
+        "type": "object",
+        "description": "JSON-RPC tools/call request for the search_reachable_places MCP tool.",
+        "additionalProperties": false,
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "description": "JSON-RPC protocol version.",
+            "const": "2.0"
+          },
+          "id": {
+            "description": "Client-supplied JSON-RPC request id echoed in the response.",
+            "$ref": "#/components/schemas/JsonRpcId"
+          },
+          "method": {
+            "description": "MCP method used to call a tool.",
+            "const": "tools/call"
+          },
+          "params": {
+            "description": "Tool call parameters for search_reachable_places.",
+            "$ref": "#/components/schemas/SearchReachablePlacesToolCallParams"
+          }
+        },
+        "examples": [
+          {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "search_reachable_places",
+              "arguments": {
+                "origin": {
+                  "lat": 36.9743711,
+                  "lon": -76.4166222
+                },
+                "type": "time",
+                "range": 900,
+                "category": "healthcare.pharmacy",
+                "mode": "drive",
+                "limit": 20
+              }
+            }
+          }
+        ],
+        "x-geoapify-mcp-tool": "search_reachable_places",
+        "x-geoapify-mcp-category": "Places",
+        "x-geoapify-mcp-input-schema": "#/components/schemas/SearchReachablePlacesInput",
+        "x-geoapify-mcp-output-schema": "#/components/schemas/SearchReachablePlacesOutput"
+      },
+      "FilterReachablePlacesInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "origin",
+          "type",
+          "range",
+          "places"
+        ],
+        "properties": {
+          "origin": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lat",
+              "lon"
+            ],
+            "properties": {
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "description": "Origin from which travel reachability is calculated."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "time",
+              "distance"
+            ],
+            "description": "Time in seconds, or distance in meters (metric) or miles (imperial)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "drive",
+              "light_truck",
+              "medium_truck",
+              "truck",
+              "heavy_truck",
+              "truck_dangerous_goods",
+              "long_truck",
+              "bus",
+              "scooter",
+              "motorcycle",
+              "bicycle",
+              "mountain_bike",
+              "road_bike",
+              "walk",
+              "hike",
+              "transit",
+              "approximated_transit"
+            ],
+            "default": "drive",
+            "description": "Travel or vehicle mode."
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ],
+            "default": "metric"
+          },
+          "route_type": {
+            "type": "string",
+            "enum": [
+              "balanced",
+              "short",
+              "less_maneuvers"
+            ],
+            "default": "balanced"
+          },
+          "traffic": {
+            "type": "string",
+            "enum": [
+              "free_flow",
+              "approximated"
+            ],
+            "default": "free_flow"
+          },
+          "avoid": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "tolls",
+                "ferries",
+                "highways"
+              ]
+            }
+          },
+          "max_speed": {
+            "type": "number",
+            "minimum": 6.5,
+            "maximum": 252,
+            "description": "Maximum speed: 10–252 km/h for metric, or 6.5–155 mph for imperial."
+          },
+          "range": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Travel limit in seconds for time, meters for metric distance, or miles for imperial distance. Gateway account limits apply."
+          },
+          "places": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lat",
+                "lon"
+              ],
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              }
+            },
+            "description": "Supplied place coordinates in their original order. Results identify matches by zero-based index. Pass coordinates only; retain your records locally."
+          },
+          "include_geometry": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include the calculated isoline GeoJSON FeatureCollection."
+          }
+        }
+      },
+      "FilterReachablePlacesToolCallParams": {
+        "type": "object",
+        "description": "MCP tools/call params for filter_reachable_places.",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "properties": {
+          "name": {
+            "description": "Registered MCP tool name.",
+            "const": "filter_reachable_places"
+          },
+          "arguments": {
+            "description": "Arguments validated by the filter_reachable_places input schema.",
+            "$ref": "#/components/schemas/FilterReachablePlacesInput"
+          }
+        }
+      },
+      "FilterReachablePlacesToolCallRequest": {
+        "type": "object",
+        "description": "JSON-RPC tools/call request for the filter_reachable_places MCP tool.",
+        "additionalProperties": false,
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ],
+        "properties": {
+          "jsonrpc": {
+            "description": "JSON-RPC protocol version.",
+            "const": "2.0"
+          },
+          "id": {
+            "description": "Client-supplied JSON-RPC request id echoed in the response.",
+            "$ref": "#/components/schemas/JsonRpcId"
+          },
+          "method": {
+            "description": "MCP method used to call a tool.",
+            "const": "tools/call"
+          },
+          "params": {
+            "description": "Tool call parameters for filter_reachable_places.",
+            "$ref": "#/components/schemas/FilterReachablePlacesToolCallParams"
+          }
+        },
+        "examples": [
+          {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/call",
+            "params": {
+              "name": "filter_reachable_places",
+              "arguments": {
+                "origin": {
+                  "lat": 36.9743711,
+                  "lon": -76.4166222
+                },
+                "type": "time",
+                "range": 900,
+                "mode": "drive",
+                "places": [
+                  {
+                    "lat": 36.98,
+                    "lon": -76.42
+                  },
+                  {
+                    "lat": 37.12,
+                    "lon": -76.65
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "x-geoapify-mcp-tool": "filter_reachable_places",
+        "x-geoapify-mcp-category": "Places",
+        "x-geoapify-mcp-input-schema": "#/components/schemas/FilterReachablePlacesInput",
+        "x-geoapify-mcp-output-schema": "#/components/schemas/FilterReachablePlacesOutput"
       },
       "CombineGeometriesIntersectionInput": {
         "type": "object",

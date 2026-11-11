@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify MCP Tool: Geocoding: Geocode Address",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "AI-focused, tool-specific OpenAPI specification for geocode_address over the Geoapify JSON-RPC transport. Import this specification when an integration needs this tool without the full MCP catalog.",
     "contact": {
       "name": "Geoapify",
@@ -136,7 +136,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "{\n  \"query\": \"Berlin\",\n  \"count\": 1,\n  \"results\": [\n    {\n      \"formatted\": \"Berlin Mountain, Berlin, NY, United States of America\",\n      \"address_line1\": \"Berlin Mountain\",\n      \"address_line2\": \"Berlin, NY, United States of America\",\n      \"lon\": -73.2862195,\n      \"lat\": 42.6920245,\n      \"place_id\": \"518ffe976b515252c059f0c3414294584540f00103f901f7c04f1500000000c0020192030f4265726c696e204d6f756e7461696e\",\n      \"result_type\": \"amenity\",\n      \"rank\": {\n        \"popularity\": 2.1667100707167255,\n        \"confidence\": 1,\n        \"match_type\": \"full_match\"\n      },\n      \"confidence\": 1,\n      \"city\": \"Town of Berlin\",\n      \"county\": \"Rensselaer County\",\n      \"state\": \"New York\",\n      \"country\": \"United States\",\n      \"country_code\": \"us\",\n      \"timezone\": {\n        \"name\": \"America/New_York\",\n        \"offset_STD\": \"-05:00\",\n        \"offset_DST\": \"-04:00\",\n        \"offset_STD_seconds\": -18000,\n        \"offset_DST_seconds\": -14400,\n        \"abbreviation_STD\": \"EST\",\n        \"abbreviation_DST\": \"EDT\"\n      },\n      \"bbox\": {\n        \"lon1\": -73.2862195,\n        \"lat1\": 42.6920245,\n        \"lon2\": -73.2862195,\n        \"lat2\": 42.6920245\n      }\n    }\n  ]\n}"
+                            "text": "{\"query\":\"Berlin\",\"count\":1,\"results\":[{\"formatted\":\"Berlin Mountain, Berlin, NY, United States of America\",\"address_line1\":\"Berlin Mountain\",\"address_line2\":\"Berlin, NY, United States of America\",\"lon\":-73.2862195,\"lat\":42.6920245,\"place_id\":\"518ffe976b515252c059f0c3414294584540f00103f901f7c04f1500000000c0020192030f4265726c696e204d6f756e7461696e\",\"result_type\":\"amenity\",\"rank\":{\"popularity\":2.1667100707167255,\"confidence\":1,\"match_type\":\"full_match\"},\"confidence\":1,\"city\":\"Town of Berlin\",\"county\":\"Rensselaer County\",\"state\":\"New York\",\"country\":\"United States\",\"country_code\":\"us\",\"timezone\":{\"name\":\"America/New_York\",\"offset_STD\":\"-05:00\",\"offset_DST\":\"-04:00\",\"offset_STD_seconds\":-18000,\"offset_DST_seconds\":-14400,\"abbreviation_STD\":\"EST\",\"abbreviation_DST\":\"EDT\"},\"bbox\":{\"lon1\":-73.2862195,\"lat1\":42.6920245,\"lon2\":-73.2862195,\"lat2\":42.6920245}}]}"
                           }
                         ],
                         "structuredContent": {

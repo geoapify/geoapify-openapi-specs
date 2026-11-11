@@ -74,6 +74,30 @@
       "openApiSpec": "./calculate-route-matrix-openapi-spec.json"
     },
     {
+      "name": "calculate_isoline",
+      "title": "Routing: Calculate Isoline",
+      "category": "Routing",
+      "description": "Use this tool to calculate areas reachable from one origin within travel-time or travel-distance limits (isochrones or isodistances). Returns GeoJSON polygons, not per-destination journey times. Transit modes support time only. Use search_reachable_places to discover places inside one reachable area or filter_reachable_places to filter supplied coordinates.",
+      "operationId": "callCalculateIsoline",
+      "openApiSpec": "./calculate-isoline-openapi-spec.json"
+    },
+    {
+      "name": "search_reachable_places",
+      "title": "Places: Search Reachable Places",
+      "category": "Places",
+      "description": "Use this tool to find places of one supported category inside a travel-time or travel-distance isoline from an origin. Calculates the area and applies it to the Places search before limiting results. Results describe area membership, not individual journey times; use calculate_route_matrix for travel-time ranking. Call list_place_categories first to get the supported category values.",
+      "operationId": "callSearchReachablePlaces",
+      "openApiSpec": "./search-reachable-places-openapi-spec.json"
+    },
+    {
+      "name": "filter_reachable_places",
+      "title": "Places: Filter Reachable Places",
+      "category": "Places",
+      "description": "Use this tool to filter supplied place coordinates by membership in a travel-time or travel-distance isoline from one origin. Returns matching coordinates and their original zero-based indexes. Includes boundary points and excludes polygon holes. Does not search for places or calculate per-place journey times; use search_reachable_places for discovery or calculate_route_matrix for journey costs.",
+      "operationId": "callFilterReachablePlaces",
+      "openApiSpec": "./filter-reachable-places-openapi-spec.json"
+    },
+    {
       "name": "combine_geometries",
       "title": "Utilities: Combine Geometries",
       "category": "Utilities",

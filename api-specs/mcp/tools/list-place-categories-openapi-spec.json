@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify MCP Tool: Places: List Place Categories",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "AI-focused, tool-specific OpenAPI specification for list_place_categories over the Geoapify JSON-RPC transport. Import this specification when an integration needs this tool without the full MCP catalog.",
     "contact": {
       "name": "Geoapify",
@@ -106,7 +106,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "{\n  \"count\": 30,\n  \"categories\": [\n    \"accommodation.hotel\",\n    \"activity.sport_club\",\n    \"administrative.city_level\",\n    \"airport.international\",\n    \"amenity.drinking_water\",\n    \"beach.beach_resort\",\n    \"building.office\",\n    \"camping.camp_site\",\n    \"catering.restaurant\",\n    \"catering.cafe\",\n    \"commercial.supermarket\",\n    \"commercial.clothing\",\n    \"education.school\",\n    \"emergency.ambulance_station\",\n    \"entertainment.cinema\",\n    \"healthcare.hospital\",\n    \"leisure.park\",\n    \"natural.forest\",\n    \"office.company\",\n    \"parking\",\n    \"pet\",\n    \"populated_place.city\",\n    \"public_transport.bus\",\n    \"railway.train\",\n    \"rental.bicycle\",\n    \"service.financial\",\n    \"ski.lift\",\n    \"sport.swimming_pool\",\n    \"tourism.attraction\",\n    \"waterway.water_point\"\n  ]\n}"
+                            "text": "{\"count\":30,\"categories\":[\"accommodation.hotel\",\"activity.sport_club\",\"administrative.city_level\",\"airport.international\",\"amenity.drinking_water\",\"beach.beach_resort\",\"building.office\",\"camping.camp_site\",\"catering.restaurant\",\"catering.cafe\",\"commercial.supermarket\",\"commercial.clothing\",\"education.school\",\"emergency.ambulance_station\",\"entertainment.cinema\",\"healthcare.hospital\",\"leisure.park\",\"natural.forest\",\"office.company\",\"parking\",\"pet\",\"populated_place.city\",\"public_transport.bus\",\"railway.train\",\"rental.bicycle\",\"service.financial\",\"ski.lift\",\"sport.swimming_pool\",\"tourism.attraction\",\"waterway.water_point\"]}"
                           }
                         ],
                         "structuredContent": {

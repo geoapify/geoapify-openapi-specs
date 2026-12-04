@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify Timezone API",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "Look up the timezone and exact UTC offset at coordinates, or list offset transitions.",
     "contact": {
       "name": "Geoapify",
@@ -18,6 +18,10 @@
     {
       "url": "https://api-eu.geoapify.com/v1",
       "description": "Requests to this server are processed exclusively within the European Union."
+    },
+    {
+      "url": "https://api-us.geoapify.com/v1",
+      "description": "US API endpoint. Uses US servers with EU servers as fallback."
     }
   ],
   "tags": [

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify Elevation API",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "Retrieve terrain elevation in meters or feet for up to 1,000 geographic locations in one request.",
     "contact": {
       "name": "Geoapify",
@@ -18,12 +18,16 @@
     {
       "url": "https://api-eu.geoapify.com/v1",
       "description": "EU-focused endpoint. Geoapify service processing uses EU infrastructure."
+    },
+    {
+      "url": "https://api-us.geoapify.com/v1",
+      "description": "US API endpoint. Uses US servers with EU servers as fallback."
     }
   ],
   "tags": [
     {
       "name": "Elevation",
-      "description": "Retrieve terrain height and optional point-to-point distances for geographic locations."
+      "description": "Retrieve terrain height and optional cumulative distances for geographic locations."
     }
   ],
   "paths": {
@@ -34,7 +38,7 @@
         ],
         "operationId": "getElevations",
         "summary": "Get elevations for multiple locations",
-        "description": "Returns terrain elevation for 1–1,000 geographic locations while preserving their input order.\n\n- Send locations as `[longitude, latitude]` arrays (recommended) or objects with numeric `lat` and `lon` fields.\n- `format=json` returns a `results` array. `format=geojson` returns one GeoJSON Point feature per input location.\n- `units=metric` returns elevation in meters (`m`); `units=imperial` returns rounded feet (`ft`).\n- Set `includeDistance=true` to include the distance from the previous location. The first result has distance `0`.\n- Elevation or distance can be `null` when the underlying terrain service has no value.\n\n**Example:** four locations northeast of San Antonio, Texas, requested as JSON with metric units.",
+        "description": "Returns terrain elevation for 1–1,000 geographic locations while preserving their input order.\n\n- Send locations as `[longitude, latitude]` arrays (recommended) or objects with numeric `lat` and `lon` fields.\n- `format=json` returns a `results` array. `format=geojson` returns one GeoJSON Point feature per input location.\n- `units=metric` returns elevation in meters (`m`); `units=imperial` returns rounded feet (`ft`).\n- Set `includeDistance=true` to include the cumulative distance along the input sequence, measured from the first location. The first result has distance `0`; subtract consecutive values to get the distance between two locations.\n- Elevation or distance can be `null` when the underlying terrain service has no value.\n\n**Example:** four locations northeast of San Antonio, Texas, requested as JSON with metric units.",
         "requestBody": {
           "required": true,
           "description": "Elevation options and 1–1,000 input locations.",
@@ -236,7 +240,7 @@
           "includeDistance": {
             "type": "boolean",
             "default": false,
-            "description": "When `true`, include the distance from the previous input location. The first result has distance `0`."
+            "description": "When `true`, include the cumulative distance along the input sequence, measured from the first input location. The first result has distance `0`."
           },
           "locations": {
             "type": "array",
@@ -369,7 +373,7 @@
               "number",
               "null"
             ],
-            "description": "Distance from the previous input location. Present when `includeDistance=true`; the first value is `0`."
+            "description": "Cumulative distance along the input sequence, measured from the first input location (not from the previous one). Present when `includeDistance=true`; the first value is `0`. Subtract the previous result's `distance` to get the distance between two consecutive locations."
           },
           "distance_units": {
             "type": "string",

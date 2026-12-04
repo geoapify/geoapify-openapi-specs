@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify MCP Tool: Utilities: Transform Geometry",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "AI-focused, tool-specific OpenAPI specification for transform_geometry over the Geoapify JSON-RPC transport. Import this specification when an integration needs this tool without the full MCP catalog.",
     "contact": {
       "name": "Geoapify",
@@ -18,6 +18,10 @@
     {
       "url": "https://api-eu.geoapify.com/v1",
       "description": "EU-focused endpoint. Geoapify service processing uses EU infrastructure."
+    },
+    {
+      "url": "https://api-us.geoapify.com/v1",
+      "description": "US API endpoint. Uses US servers with EU servers as fallback."
     }
   ],
   "tags": [

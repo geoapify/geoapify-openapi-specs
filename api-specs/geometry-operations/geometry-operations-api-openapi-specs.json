@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Geoapify Geometry Operations API",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "description": "Run 42 server-side GeoJSON operations for set calculations, predicates, measurements, line queries, transformations, clustering, grids, and geometry generation.",
     "contact": {
       "name": "Geoapify",
@@ -18,6 +18,10 @@
     {
       "url": "https://api-eu.geoapify.com/v1",
       "description": "EU-focused endpoint. Geoapify service processing uses EU infrastructure."
+    },
+    {
+      "url": "https://api-us.geoapify.com/v1",
+      "description": "US API endpoint. Uses US servers with EU servers as fallback."
     }
   ],
   "tags": [
